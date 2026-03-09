@@ -15,7 +15,7 @@ mongoose.connect(process.env.MOGODATABASE_URL)
     .then(() => console.log('Connected to MongoDB'))
     .catch(err => console.error('Could not connect to MongoDB', err));
 
-const port = 4000; 
+const port = process.env || 4000; 
 app.use(express.json());
 
 app.use('/vendor', routesVendor); 
@@ -25,7 +25,7 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.listen(port, () => { 
     console.log(`Server is running on port ${port}`);
 });
-// app.use('/', (req, res) => {
-//     console.log(req.method, req.url);
-//     res.send('Welcome to the Vendor Backend API');
-// });
+app.use('/', (req, res) => {
+    console.log(req.method, req.url);
+    res.send('Welcome to the Vendor Backend API');
+});
